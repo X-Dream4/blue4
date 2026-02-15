@@ -1,0 +1,625 @@
+/* --- Chat App 整体布局 --- */
+.app-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--light-blue-bg);
+}
+
+#chat-interface-screen {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.header {
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+#chat-interface-screen .header {
+    background: var(--header-bg, rgba(255, 255, 255, 0.2));
+    backdrop-filter: blur(5px);
+}
+
+.header .title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header .action-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: none;
+    border: none;
+    color: var(--light-blue-text);
+    cursor: pointer;
+}
+
+/* --- Chat 列表页 --- */
+.chat-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.chat-list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: var(--capsule-bg);
+    border-radius: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-list-item:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.chat-list-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.chat-list-item .name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- 聊天界面 --- */
+#chat-interface-screen {
+    padding-bottom: 85px; /* 为输入框留出空间 */
+}
+
+.messages-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 15px;
+    max-width: 85%;
+    transform-origin: bottom left;
+    transition: transform 0.2s ease;
+    transform: scale(var(--bubble-scale, 1)); /* 应用大小缩放 */
+}
+
+.message .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    align-self: flex-start;
+}
+
+.message-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.message .bubble {
+    padding: 12px 18px;
+    border-radius: var(--bubble-main-radius, 20px); /* 应用方角程度 */
+    line-height: 1.5;
+    font-size: var(--bubble-font-size, 16px); /* 应用字体大小 */
+    box-shadow: var(--bubble-shadow, 0 1px 3px rgba(0,0,0,0.04)); /* 应用阴影 */
+    transition: background 0.3s, border-radius 0.3s;
+}
+
+.thought-bubble {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    color: #444;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+    max-width: 100%;
+    word-wrap: break-word;
+    transform-origin: bottom left;
+    transform: scale(var(--bubble-scale, 1)); /* 应用大小缩放 */
+}
+
+.message.user {
+    margin-left: auto;
+    flex-direction: row-reverse;
+    transform-origin: bottom right; /* 改变缩放中心 */
+}
+
+.message.user .bubble {
+    background: var(--user-bubble-bg, var(--widget-bg)); /* 应用用户气泡颜色 */
+    margin-right: 10px;
+    border-bottom-right-radius: var(--bubble-corner-radius, 5px); /* 应用尖角圆润度 */
+}
+
+.message.assistant {
+    margin-right: auto;
+}
+
+.message.assistant .message-content-wrapper {
+    margin-left: 10px;
+}
+
+.message.assistant .bubble {
+    background: var(--char-bubble-bg, #fff); /* 应用角色气泡颜色 */
+    border-bottom-left-radius: var(--bubble-corner-radius, 5px); /* 应用尖角圆润度 */
+}
+
+.message.assistant .bubble.clickable {
+    cursor: pointer;
+}
+
+.chat-input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 15px 20px;
+    background: var(--input-bg, rgba(186, 215, 242, 0.8));
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-input-area #api-reply-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input-area #api-reply-btn img {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.2s ease;
+}
+
+.chat-input-area #api-reply-btn:hover img {
+    transform: scale(1.15);
+}
+
+.chat-input-area #chat-message-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border-radius: 20px;
+    border: none;
+    font-size: 1rem;
+}
+
+.chat-input-area #send-message-btn {
+    background: var(--light-blue-text);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#typing-indicator {
+    text-align: center;
+    padding: 5px;
+    font-style: italic;
+    opacity: 0.7;
+    position: fixed;
+    bottom: 85px;
+    left: 0;
+    right: 0;
+}
+
+/* --- 【修改】通用内容区域样式 --- */
+/* 将原先针对特定页面的规则，修改为对所有app-screen下的content生效的通用规则 */
+/* 这将确保内存分析页以及未来所有新页面都能正确滚动 */
+.app-screen > .content {
+    padding: 20px;
+    overflow-y: auto; /* 核心：当内容超出时，垂直方向出现滚动条 */
+    flex-grow: 1; /* 核心：让内容区域填满header之外的剩余所有空间 */
+}
+
+/* 为了保持向下兼容，将 #memory-analysis-content 的特殊padding移到settings.css */
+/* 如果其他页面有特殊的padding，也应在它们自己的css文件中定义 */
+
+
+.avatar-setting {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar-setting img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+#char-avatar-upload,
+#user-avatar-upload {
+    display: none;
+}
+
+.api-icon-preview {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+    border: none !important;
+}
+#api-icon-upload {
+    display: none;
+}
+
+.message-time-label {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--light-blue-text);
+    opacity: 0.6;
+    padding: 10px 0;
+    margin: 5px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 日程表样式 --- */
+.schedule-entry-btn {
+    width: 100%;
+    background: var(--capsule-bg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--light-blue-text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+.schedule-entry-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+.schedule-entry-btn::after {
+    content: '›';
+    font-size: 1.5rem;
+    color: #3a5f8288;
+}
+.schedule-editor-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.schedule-editor-modal {
+    width: 100%;
+    height: 100%;
+    background-color: var(--light-blue-bg);
+    display: flex;
+    flex-direction: column;
+}
+.schedule-editor-modal .content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+.schedule-editor-modal .header {
+    background: transparent;
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+.schedule-editor-modal h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: var(--light-blue-text);
+    opacity: 0.8;
+}
+.schedule-editor-modal h4:first-child {
+    margin-top: 0;
+}
+.schedule-plan-manager {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.schedule-plan-manager select {
+    flex-grow: 1;
+}
+.schedule-plan-manager .btn-icon {
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    border: none;
+    background: var(--capsule-bg);
+    color: var(--light-blue-text);
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.timed-event-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--capsule-bg);
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+.timed-event-item .time-range {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.timed-event-item input[type="time"] {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 0.9rem;
+    width: 90px;
+}
+.timed-event-item .event-input {
+    flex-grow: 1;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+}
+.timed-event-item .delete-btn,
+.specific-event-item .delete-btn {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #e0e0e0;
+    color: #888;
+    font-weight: bold;
+    cursor: pointer;
+}
+.specific-event-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--capsule-bg);
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+.specific-event-item input[type="time"] {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 0.9rem;
+    width: 90px;
+}
+.specific-event-item .event-input {
+    flex-grow: 1;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+}
+.btn-add {
+    width: 100%;
+    background: none;
+    border: 2px dashed rgba(58, 95, 130, 0.3);
+    color: rgba(58, 95, 130, 0.7);
+    border-radius: 15px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+/* --- 聊天设置页新增样式 --- */
+.load-more-btn {
+    width: fit-content;
+    margin: 0 auto 15px;
+    padding: 8px 16px;
+    background: var(--capsule-bg);
+    border: none;
+    border-radius: 20px;
+    color: var(--light-blue-text);
+    font-weight: 500;
+    cursor: pointer;
+    display: block;
+}
+.chat-setting-item {
+    background: var(--capsule-bg);
+    padding: 15px 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px; 
+}
+.chat-setting-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--light-blue-text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: right;
+    width: 80px; 
+}
+.chat-setting-input::-webkit-outer-spin-button,
+.chat-setting-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.chat-setting-input[type=number] {
+  -moz-appearance: textfield;
+}
+.slider-group label {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 4px;
+}
+.color-picker-group {
+    background: var(--capsule-bg);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+.color-picker-group > label {
+    display: flex;
+    font-weight: bold;
+    font-size: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.color-preview {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+/* 【新增】样式预览窗口 */
+.style-preview-container {
+    padding: 20px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+.style-preview-container .message {
+    pointer-events: none; /* 防止意外点击 */
+}
+.background-setting-preview {
+    width: 100%;
+    height: 80px;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    background-color: rgba(0,0,0,0.1);
+}
+#chat-bg-upload {
+    display: none;
+}
+
+/* --- 【新增】角色选项操作表样式 --- */
+.actionsheet-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* 隐藏时不可点击 */
+}
+.actionsheet-overlay.show {
+    opacity: 1;
+    pointer-events: auto; /* 显示时可点击 */
+}
+.actionsheet-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #f0f0f0; /* 使用浅灰色背景以区分按钮 */
+    z-index: 999;
+    padding: 10px;
+    /* 适配iPhone等设备的底部安全区域 */
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+}
+.actionsheet-container.show {
+    transform: translateY(0);
+}
+.actionsheet-options {
+    background-color: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+.actionsheet-option,
+.actionsheet-cancel {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    color: #007aff; /* 仿iOS蓝色 */
+    cursor: pointer;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent; /* 移除移动端点击高亮 */
+}
+.actionsheet-option {
+    border-bottom: 1px solid #e5e5e5;
+}
+.actionsheet-options .actionsheet-option:last-child {
+    border-bottom: none;
+}
+.actionsheet-cancel {
+    background-color: #ffffff;
+    border-radius: 15px;
+    font-weight: 600;
+}
+/* 增加点击时的视觉反馈 */
+.actionsheet-option:active,
+.actionsheet-cancel:active {
+    background-color: #e5e5e5;
+}
